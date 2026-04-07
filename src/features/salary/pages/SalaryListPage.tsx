@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Wallet, TrendingUp, Users, ArrowUpDown } from 'lucide-react';
-import { Card, Avatar, Badge } from '../../../components/ui';
+import { Wallet, TrendingUp, Users, ArrowUpDown, Download } from 'lucide-react';
+import { Card, Avatar, Badge, Button } from '../../../components/ui';
 import { useEmployeeStore } from '../../../stores/employeeStore';
 import { calculateAnnualSalary } from '../../../utils/payroll';
 import { formatYen, formatMan, getFullName } from '../../../utils/format';
+import { downloadCSV } from '../../../utils/csv';
 
 type SortKey = 'name' | 'annual' | 'base' | 'department';
 
@@ -47,6 +48,27 @@ export function SalaryListPage() {
     else { setSortKey(key); setSortAsc(false); }
   };
 
+  const handleExport = () => {
+    const rows: (string | number)[][] = [
+      ['社員番号', '氏名', '部署', '役職', '等級', '基本給', '役職手当', '住宅手当', '家族手当', '通勤手当', '賞与', '想定年収'],
+      ...sorted.map((emp) => [
+        emp.employeeNumber,
+        getFullName(emp),
+        emp.department,
+        emp.position,
+        emp.salary.grade,
+        emp.salary.baseSalary,
+        emp.salary.positionAllowance,
+        emp.salary.housingAllowance,
+        emp.salary.familyAllowance,
+        emp.salary.commutingAllowance,
+        emp.salary.bonus,
+        calculateAnnualSalary(emp.salary),
+      ]),
+    ];
+    downloadCSV('社員給与一覧.csv', rows);
+  };
+
   return (
     <div className="space-y-3">
       {/* Header */}
@@ -62,6 +84,10 @@ export function SalaryListPage() {
             <div><span className="text-emerald-100">平均</span> <span className="font-bold">{formatMan(stats.avg)}</span></div>
             <div className="w-px h-3 bg-white/20" />
             <div><span className="text-emerald-100">総額</span> <span className="font-bold">{formatMan(stats.total)}</span></div>
+            <Button onClick={handleExport} variant="secondary" size="sm" className="!bg-white/20 !text-white hover:!bg-white/30">
+              <Download className="w-3 h-3" />
+              CSV
+            </Button>
           </div>
         </div>
       </div>

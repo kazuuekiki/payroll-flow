@@ -7,6 +7,9 @@ const pageTitles: Record<string, string> = {
   '/employees/new': '新規社員登録',
   '/salary': '給与管理',
   '/payslips': '給与明細',
+  '/bonus': '賞与計算',
+  '/transfer': '振込データ',
+  '/reports': '給与レポート',
   '/settings': '設定',
 };
 

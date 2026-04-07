@@ -4,6 +4,9 @@ import {
   Users,
   Wallet,
   FileText,
+  Gift,
+  Banknote,
+  BarChart3,
   Settings,
 } from 'lucide-react';
 
@@ -12,6 +15,9 @@ const navItems = [
   { to: '/employees', icon: Users, label: '社員一覧' },
   { to: '/salary', icon: Wallet, label: '給与管理' },
   { to: '/payslips', icon: FileText, label: '給与明細' },
+  { to: '/bonus', icon: Gift, label: '賞与計算' },
+  { to: '/transfer', icon: Banknote, label: '振込データ' },
+  { to: '/reports', icon: BarChart3, label: 'レポート' },
   { to: '/settings', icon: Settings, label: '設定' },
 ];
 
