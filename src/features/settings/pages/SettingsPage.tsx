@@ -9,9 +9,19 @@ export function SettingsPage() {
   const payslips = usePayslipStore((s) => s.payslips);
 
   const handleResetEmployees = () => {
-    if (confirm('社員データをサンプルデータにリセットしますか？\n（すべての変更が失われます）')) {
+    if (confirm('社員データをサンプルデータ(150名)にリセットしますか？\n（すべての変更が失われます）')) {
+      // LocalStorageの古いデータを完全削除してから再読込
+      localStorage.removeItem('payroll-employees');
       resetEmployees();
-      alert('リセットしました');
+      alert('リセットしました。ページを再読込します。');
+      window.location.reload();
+    }
+  };
+
+  const handleClearAll = () => {
+    if (confirm('すべてのデータ(社員・給与明細)を削除しますか？\nこの操作は取り消せません。')) {
+      localStorage.clear();
+      window.location.reload();
     }
   };
 
@@ -70,6 +80,16 @@ export function SettingsPage() {
             <Button variant="danger" size="sm" onClick={handleClearPayslips}>
               <Trash2 className="w-3 h-3" />
               削除
+            </Button>
+          </div>
+          <div className="flex items-center justify-between p-2 border border-red-200 bg-red-50/50 rounded-lg">
+            <div>
+              <p className="text-xs font-medium text-slate-700">全データ削除</p>
+              <p className="text-[10px] text-slate-400">社員・明細すべてを削除（取消不可）</p>
+            </div>
+            <Button variant="danger" size="sm" onClick={handleClearAll}>
+              <Trash2 className="w-3 h-3" />
+              全削除
             </Button>
           </div>
         </div>
